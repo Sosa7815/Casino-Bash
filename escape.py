@@ -41,31 +41,12 @@ balance = start_amount
 
 
 def print_location(location: str) -> None:
-    """
-    Print the description of the current location.
-    
-    Update this function to check whether the room exists in the rooms dictionary.
-    
-    If the room exists, print the current location (e.g., "You are in the Kitchen.")
-    
-    Otherwise, print "Unknown location."
-    """
     if location in rooms:
         print(f"You are at the {location}.")
     else:
         print("Unknown location.")
         
 def get_directions(location: str) -> dict[str, str]:
-    """
-    Return possible directions to move from the current location.
-    
-    Update this function to read the pathways from the dictionary and return
-    the pathways dictionary without printing.
-    
-    Example return value: {'d': 'Hallway', 'w': 'Outside'}
-    
-    If the room is unknown, return an empty dict: {}
-    """
     if location in rooms:
         return rooms[location]['pathways']
     else:
@@ -73,18 +54,6 @@ def get_directions(location: str) -> dict[str, str]:
 
 
 def find_room_by_direction(location: str, direction: str) -> str:
-    """
-    Determine the new location based on the current location and direction.
-    
-    Modify this function to search the dictionary for the next room to navigate to based
-    on the current location and direction provided.
-    
-    Return the new location after moving in the specified direction.
-    
-    If the current location is unknown, print "Unknown location." and return the
-    original location. If the direction is invalid, print an error message and
-    return the current location.
-    """
     if location not in rooms:
         print('Unknown location.')
         return location 
@@ -202,21 +171,6 @@ def play_blackjack() -> bool:
 
 
 def game_loop(location: str) -> None:
-    """
-    Main game loop handling room navigation.
-    Parameters:
-    location (str): The starting location of the player.
-    The function continuously prints the current location, retrieves possible directions,
-    and prompts the player to choose a direction to move. The loop continues until the 
-    player decides to exit by entering 'x'. The location is updated based on the player's 
-    chosen direction.
-    The function relies on the following helper functions:
-    - print_location(location): Prints the current location.
-    - get_directions(location): Retrieves possible directions from the current location (no printing).
-    - The game loop is responsible for printing: "You can go: {<pathways dict>}" using the value returned by get_directions.
-    - find_room_by_direction(location, chosen_direction): Finds the next room based on the current location and chosen direction.
-    When the player exits, a message "Exited the game." is printed.
-    """
 
     global balance
     previous_location = None
@@ -290,12 +244,6 @@ def game_loop(location: str) -> None:
 
 
 def start_game() -> None:
-    """
-    Start the game.
-
-    This function initializes the Escape Game by printing the game title to the console.
-    It serves as the entry point for the game.
-    """
 
     print("Casino Bash")
     print(f"You owe ${debt} and only have ${start_amount}. Pay off your debt before your wife returns from vacation.")
@@ -304,5 +252,3 @@ def start_game() -> None:
 if __name__ == "__main__":
     start_game()
     game_loop(START_LOCATION)
-
-
