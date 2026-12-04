@@ -17,7 +17,7 @@ The game uses only Python's standard library. No extra packages are needed.
    git clone https://github.com/Sosa7815/Casino-Bash.git
    ```
 
-2. Open a terminal in the folder containing `escape.py`. If you cloned the repository, enter:
+2. Open a terminal in the folder containing `casino_bash.py`. If you cloned the repository, enter:
 
    ```sh
    cd Casino-Bash
@@ -27,15 +27,15 @@ The game uses only Python's standard library. No extra packages are needed.
 
    **Windows:**
    ```sh
-   py escape.py
+   py casino_bash.py
    ```
 
    **macOS / Linux:**
    ```sh
-   python3 escape.py
+   python3 casino_bash.py
    ```
 
-   If your Python installation uses the `python` command, run `python escape.py` instead.
+   If your Python installation uses the `python` command, run `python casino_bash.py` instead.
 
 4. Type your choices at the prompts and press **Enter**.
 
@@ -82,5 +82,5 @@ Only the directions shown in the current room are available. From the Entrance, 
 
 ## Project files
 
-- `escape.py` — the complete game, including room navigation, betting, and all three casino games.
+- `casino_bash.py` — the complete game, including room navigation, betting, and all three casino games.
 - `README.md` — game overview and instructions for running and playing.
