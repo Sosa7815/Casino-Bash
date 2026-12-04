@@ -84,4 +84,3 @@ Only the directions shown in the current room are available. From the Entrance, 
 
 - `escape.py` — the complete game, including room navigation, betting, and all three casino games.
 - `README.md` — game overview and instructions for running and playing.
-- `PROCEDURES.md` — original course submission procedures, retained for reference.
