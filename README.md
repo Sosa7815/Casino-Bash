@@ -1,54 +1,87 @@
+# Casino Bash
 
-# Part 4: Creative Extension
+Casino Bash is a text-based Python game where you explore a casino and play Roulette, Blackjack, and Slots using fictional money. You owe $500 and start with just $100. Your goal: build your balance to at least $500 and pay off your debt before your wife returns from vacation.
 
-In this final part, you'll have the opportunity to take everything you've learned and make the escape adventure game your own. Now that you've implemented a solid structure with room navigation, key collection, and locked doors, it's time to expand the game in any direction you like.
+## Requirements
 
-There are no automated tests for this part. Your game will be evaluated based on its code structure, organization, effective use of data structures, and the creativity and functionality of the features you implement.
+- Python 3.9 or newer
+- A terminal (PowerShell, Command Prompt, Terminal, or a terminal in your code editor)
 
-Your game *must* implement at least:
+The game uses only Python's standard library. No extra packages are needed.
 
-- **A new house or environment design/layout:** Expand or redesign the current environment to include new areas, rooms, or locations.
+## How to run
 
-- **A new mechanic:** Implement at least one new game mechanic.
-    *The suggestions below are meant to give you inspiration. You do not need to implement all of them. You can choose ideas from the list or come up with your own.* For example:
-    - Puzzles and challenges that reveal codes or riddles
-    - Interactive objects that require searching for keys in places like closets or drawers
-    - Timed challenges such as locking doors or escape missions
-    - Inventory system for managing and using items
-    - NPCs and enemies that provide clues or pose threats
-    - Branching endings with multiple escape routes and outcomes to enhance replayability.
+1. Download this repository using **Code → Download ZIP**, then extract it. You can also clone it with Git:
 
-- **A narrative:** Develop a background story for the game that provides context and motivation for the player's actions, enriching the overall game atmosphere.
+   ```sh
+   git clone https://github.com/Sosa7815/Casino-Bash.git
+   ```
 
-That is the minimum. You can implement as many features as you want.
+2. Open a terminal in the folder containing `escape.py`. If you cloned the repository, enter:
 
-Don't forget to give your game a name, and maybe even create an [ASCII art](https://en.wikipedia.org/wiki/ASCII_art) logo.
+   ```sh
+   cd Casino-Bash
+   ```
 
-**Important: The game design and implementation should reflect your own creativity and be developed entirely through your individual efforts. During the presentation, you will be asked to explain the game and describe how it was implemented.**
+3. Start the game:
 
-## Getting Started
-- You may continue from your own Part 3 solution or copy the instructor solution for Part 3 posted in D2L, then extend that code for this final part.
-- If you use the instructor solution, you are still responsible for understanding and explaining your final code.
+   **Windows:**
+   ```sh
+   py escape.py
+   ```
 
+   **macOS / Linux:**
+   ```sh
+   python3 escape.py
+   ```
 
-## Assignment Completion Procedures
+   If your Python installation uses the `python` command, run `python escape.py` instead.
 
-You will complete and submit this assignment in a similar way to prior
-assignments. To avoid cluttering up this README with the same instructions each
-time, they have been broken out into a separate file. Please reference
-[PROCEDURES.md](PROCEDURES.md) to see the details if you have forgotten.
+4. Type your choices at the prompts and press **Enter**.
 
-In summary:
+## How to play
 
-  1.  Complete the code for the assignment per the instructions
-  2.  Run the script to test and debug
+You begin at the Entrance. Move into the Main Hall and choose a game room. Entering a game room prompts you to place a bet.
 
-When finished, do not forget to:
+```text
+             Blackjack
+                 |
+Roulette --- Main Hall --- Slots
+                 |
+              Entrance
+```
 
-  1.  Commit and Sync:
-      - Switch to version control tab
-      - Stage all changed files
-      - _**Enter a commit message**_
-      - Click Commit
-      - Click Sync
-  2. Validate your submission in GitHub
+### Controls
+
+| Input | Action |
+| --- | --- |
+| `w` | Move up / north |
+| `a` | Move left / west |
+| `s` | Move down / south |
+| `d` | Move right / east |
+| `p` | Play again while in a game room |
+| `x` | Exit at a movement prompt |
+| `c` | Cancel at the bet prompt |
+
+Only the directions shown in the current room are available. From the Entrance, enter `w` to reach the Main Hall. From there, use `w` for Blackjack, `a` for Roulette, `d` for Slots, or `s` to return to the Entrance.
+
+### Betting and winning
+
+- Start with **$100** and aim for a balance of **$500 or more**.
+- Bets must be whole numbers of at least **$5** and cannot exceed your current balance.
+- Each win adds your bet to your balance; each loss subtracts it.
+- The game ends in victory when your balance reaches $500 or more.
+- The game ends in defeat if your balance falls below $5.
+- Each new run starts over with $100; progress is not saved.
+
+### Casino games
+
+- **Roulette:** Choose `red` or `black`. Match the randomly selected color to win.
+- **Slots:** Spin three symbols: cherry, lemon, or seven. All three must match to win.
+- **Blackjack:** A simplified version using random card values from 1 to 10. Type `hit` to draw another card or `stand` to stop. Stay at or below 21 and beat the dealer, or win when the dealer busts. The dealer draws until reaching at least 17. Ties go to the dealer.
+
+## Project files
+
+- `escape.py` — the complete game, including room navigation, betting, and all three casino games.
+- `README.md` — game overview and instructions for running and playing.
+- `PROCEDURES.md` — original course submission procedures, retained for reference.
